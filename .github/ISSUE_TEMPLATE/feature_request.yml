@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a documentation improvement, new color variant or tooling change.
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What would improve W10-RICE for Windows 10 users?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change. For a color variant, include the accent RGB/HEX and confirm it uses a single accent color.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope checklist
+      options:
+        - label: This request is for Windows 10 only.
+          required: true
+        - label: This does not propose mixing multiple accent colors in a single theme (the Holográfico Intel variant is the documented exception).
+          required: true
+        - label: I understand that `dotfiles/themes/red-amoled.reg` is the approved base and should not be modified without maintainer approval.
+          required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

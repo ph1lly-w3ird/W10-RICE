@@ -1,0 +1,22 @@
+name: Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate dotfiles and documentation
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate registry dotfiles, docs links and repository hygiene
+        shell: pwsh
+        run: ./tools/validate-dotfiles.ps1

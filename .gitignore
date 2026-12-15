@@ -1,0 +1,25 @@
+# Windows / editor noise
+Thumbs.db
+desktop.ini
+Desktop.ini
+.DS_Store
+*.tmp
+*.temp
+*.log
+*.bak
+*.reg.bak
+*~
+.vscode/
+.idea/
+
+# Local-only assets, private backups and sensitive screenshots
+local-private/
+private/
+dotfiles/backups/
+docs/verification/full/
+*.local.*
+
+# Test output
+temp/
+tmp/
+out/

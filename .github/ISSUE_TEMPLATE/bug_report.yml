@@ -1,0 +1,66 @@
+name: Bug report
+description: Report a problem with a theme, color variant or restore file.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Please do not include personal information, full-screen captures with unrelated desktop content, or machine-specific registry backups.
+  - type: input
+    id: windows-build
+    attributes:
+      label: Windows 10 version and build
+      description: Run `winver` and paste the full version and build number.
+      placeholder: "Windows 10 ..., build 19044..."
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme file
+      options:
+        - dotfiles/themes/red-amoled.reg
+        - dotfiles/themes/colors/roxo.reg
+        - dotfiles/themes/colors/verde.reg
+        - dotfiles/themes/colors/laranja.reg
+        - dotfiles/themes/colors/amarelo.reg
+        - dotfiles/themes/colors/rosa.reg
+        - dotfiles/themes/colors/marrom.reg
+        - dotfiles/themes/colors/ciano.reg
+        - dotfiles/themes/colors/monocromatico.reg
+        - dotfiles/themes/colors/holografico-intel.reg
+        - dotfiles/restore/stock-windows10.reg
+        - Other / not theme-related
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the unexpected result and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include whether the file was merged through Explorer or imported with an elevated `reg import`.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation output
+      description: Paste the output of `pwsh ./tools/validate-dotfiles.ps1` if available.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Sanitized evidence (optional)
+      description: Only cropped captures showing the affected theme element. Do not attach full desktop screenshots.
